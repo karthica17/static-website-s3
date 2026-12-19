@@ -4,7 +4,7 @@ phases:
   build:
     commands:
       - echo "Starting deployment to S3"
-      - aws s3 sync . s3://YOUR-BUCKET-NAME --delete --exclude ".git/*" --exclude "buildspec.yml"
+      - aws s3 sync . s3://static-website-karthica-12345 --delete --exclude ".git/*" --exclude "buildspec.yml"
   post_build:
     commands:
       - echo "Deployment completed"
