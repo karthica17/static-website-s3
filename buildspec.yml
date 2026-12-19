@@ -1,0 +1,10 @@
+version: 0.2
+
+phases:
+  build:
+    commands:
+      - echo "Starting deployment to S3"
+      - aws s3 sync . s3://YOUR-BUCKET-NAME --delete --exclude ".git/*" --exclude "buildspec.yml"
+  post_build:
+    commands:
+      - echo "Deployment completed"
